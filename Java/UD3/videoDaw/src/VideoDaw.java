@@ -72,19 +72,27 @@ public class VideoDaw {
     }
     public String alquilarPelicula(int nPelicula, int nCliente){
         if (nPelicula>=nPeliculas){
-            return "No existe ese pelicula";
+            return "No existe esa pelicula";
         } else {
+            if (!PeliculasRegistradas[nPelicula].isAlquilada()){
+                return "Pelicula no disponible";
+            }
             ClientesRegistrados[nCliente].alquilarPelicula(PeliculasRegistradas[nPelicula]);
             return "Pelicula " + PeliculasRegistradas[nPelicula].getTitulo() + " alquilada correctamente";
         }
     }
     public String devolverPelicula(int nPelicula, int nCliente){
+        String devolverPelicula = "";
         if (nPelicula>=nPeliculas){
-            return "No existe ese pelicula";
+            devolverPelicula += "No existe ese pelicula";
         } else {
             ClientesRegistrados[nCliente].devolverPelicula(PeliculasRegistradas[nPelicula]);
-            return "Pelicula " + PeliculasRegistradas[nPelicula].getTitulo() + " devuelta correctamente";
+            if (PeliculasRegistradas[nPelicula].getFechaAlquiler().isAfter(PeliculasRegistradas[nPelicula].getFechaAlquiler().plusHours(48))){
+                devolverPelicula += "Han pasado mas de 48h\n";
+            }
+            devolverPelicula += "Pelicula " + PeliculasRegistradas[nPelicula].getTitulo() + " devuelta correctamente";
         }
+        return devolverPelicula;
     }
 
     @Override

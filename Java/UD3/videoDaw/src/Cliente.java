@@ -1,4 +1,5 @@
 import java.time.LocalDate;
+import java.util.Arrays;
 
 public class Cliente {
     private static int contadorclientes = 0;
@@ -38,16 +39,36 @@ public class Cliente {
             respuesta += "DNI: " + this.DNI + "\nNombre: " + this.Nombre +
                     "\nNumero de socio: " + this.NumSocio + "\nDireccion" + this.Direccion +
                     "\nFecha de nacimiento: " + this.FechaNacimiento +
-                    "\nPeliculas alquiladas: " + this.PeliculasAlquiladas;
+                    "\nPeliculas alquiladas: ";
+            for (int i = 0; i < this.nPeliculas; i++){
+                if (this.PeliculasAlquiladas[i] == null){
+                    break;
+                }
+                respuesta += this.PeliculasAlquiladas[i].listarCorto() + "\n";
+            }
         return respuesta;
     }
 
     public void alquilarPelicula(Pelicula p) {
+        p.setAlquilada(true);
         this.PeliculasAlquiladas[this.nPeliculas] = p;
+        this.nPeliculas++;
 
     }
     public void devolverPelicula(Pelicula p) {
-        this.PeliculasAlquiladas[this.nPeliculas] = p;
+        for (int i = 0; i < this.PeliculasAlquiladas.length; i++){
+            this.nPeliculas--;
+            if (this.PeliculasAlquiladas[i].equals(p)){
+                if (this.PeliculasAlquiladas[this.nPeliculas] != null) {
+                    this.PeliculasAlquiladas[this.nPeliculas] = this.PeliculasAlquiladas[i];
+                } else  {
+                    this.PeliculasAlquiladas[i] = null;
+                }
+            }
+            p.setAlquilada(false);
+        }
+
+
 
     }
 }

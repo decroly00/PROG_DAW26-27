@@ -1,5 +1,10 @@
 
 void main() {
+
+
+    // revisar excepciones introducir letras en numeros, limites....
+
+
     Scanner scan = new Scanner(System.in);
     VideoDaw videoclub = null;
     String st1;
@@ -8,6 +13,8 @@ void main() {
     String st4;
     int int1;
     int int2;
+    Genero [] genero = Genero.values();
+    DateTimeFormatter formato = DateTimeFormatter.ofPattern("d/M/yyyy");
 
     boolean aux = true;
     do {
@@ -32,27 +39,42 @@ void main() {
             }
             case "2" -> {// registrar pelicula
                 // pendiente listar generos
+                if (videoclub == null) {
+                    IO.println("no hay videoclub");
+                    break;}
                 st1 = MiUtils.leerTextoPant("Introduce nombre");
-                videoclub.altaPelicula(st1 ,Genero.genero1);
+                IO.println("Escoja un genero" );
+                for (int i = 0; i < genero.length; i++) {
+                    IO.println("Genero " + i + ":" + genero[i]);
+                }
+                videoclub.altaPelicula(st1 ,genero[MiUtils.leerIntJ()]);
 
             }
             case "3" -> { // registrar cliente
-                //añadir fecha nacimiento
+                if (videoclub == null) {
+                    IO.println("no hay videoclub");
+                    break;}
                 st1 = MiUtils.leerTextoPant("Introduzca DNI");
                 st2 = MiUtils.leerTextoPant("Introduzca Nombre");
                 st3 = MiUtils.leerTextoPant("Introduzca Dirección");
-
-                videoclub.altaCliente(st1 ,st2 ,st3 ,LocalDate.now());
+                IO.println("Introduzca fecha de nacimiento con el siguiente formato: dd/MM/yyyy");
+                videoclub.altaCliente(st1 ,st2 ,st3 ,LocalDate.parse(scan.nextLine(), formato));
 
             }
             case "4" -> { // alquilar pelicula
+                if (videoclub == null) {
+                    IO.println("no hay videoclub");
+                    break;}
                 IO.println(videoclub.getPeliculasRegistradas());
                 int1 = MiUtils.leerIntPant("Introduce el ID de la pelicula.");
-                IO.println(videoclub.getPeliculasRegistradas());
+                IO.println(videoclub.getClientesRegistrados());
                 int2 = MiUtils.leerIntPant("Introduce el ID del cliente.");
                 videoclub.alquilarPelicula(int1, int2);
             }
             case "5" -> { //devolver pelicula y revisar que no pasen 48h
+                if (videoclub == null) {
+                    IO.println("no hay videoclub");
+                    break;}
                 IO.println(videoclub.getPeliculasRegistradas());
                 int1 = MiUtils.leerIntPant("Introduce el ID de la pelicula.");
                 IO.println(videoclub.getPeliculasRegistradas());
@@ -61,6 +83,9 @@ void main() {
 
             }
             case "6" -> { // baja cliente
+                if (videoclub == null) {
+                    IO.println("no hay videoclub");
+                    break;}
                 if (videoclub.getNClientes() != 0) {
                     IO.println(videoclub.getPeliculasRegistradas());
                     int2 = MiUtils.leerIntPant("Introduce el ID del cliente.");
@@ -70,16 +95,25 @@ void main() {
                 }
             }
             case "7" -> { // baja pelicula
+                if (videoclub == null) {
+                    IO.println("no hay videoclub");
+                    break;}
                 if (videoclub.getNPeliculas() != 0) {IO.println(videoclub.getPeliculasRegistradas());
                     int1 = MiUtils.leerIntPant("Introduce el ID de la pelicula.");
                     videoclub.bajaPelicula(int1);
                 }
             }
             case "8" -> { // listar clientes
+                if (videoclub == null) {
+                    IO.println("no hay videoclub");
+                    break;}
                 IO.println("Hay " + videoclub.getNClientes() + " clientes.");
                 IO.println(videoclub.getClientesRegistrados());
             }
             case "9" -> { // listar peliculas
+                if (videoclub == null) {
+                    IO.println("no hay videoclub");
+                    break;}
                 IO.println("Hay " + videoclub.getNPeliculas() + " peliculas.");
                 IO.println(videoclub.getPeliculasRegistradas());
             }

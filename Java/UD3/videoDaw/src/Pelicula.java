@@ -18,7 +18,7 @@ public class Pelicula {
         this.genero = genero;
         this.FechaRegistro = LocalDate.now();
         this.FechaBaja = LocalDate.MIN;
-        this.FechaAlquiler = LocalDateTime.ofEpochSecond(0, 0, ZoneOffset.ofHours(0));
+        this.FechaAlquiler = LocalDateTime.MIN;
         this.isAlquilada = false;
         contador++;
 
@@ -62,7 +62,7 @@ public class Pelicula {
     }
     public void devolverPelicula(boolean isAlquilada) {
         this.isAlquilada = false;
-        this.FechaAlquiler = LocalDateTime.ofEpochSecond(0, 0, ZoneOffset.ofHours(0));
+        this.FechaAlquiler = LocalDateTime.MIN;
     }
 
     public String getTitulo() {
@@ -71,6 +71,9 @@ public class Pelicula {
 
     public boolean isAlquilada() {
         return isAlquilada;
+    }
+    public String listarCorto () {
+        return this.cod + " " + this.titulo;
     }
 
     @Override
@@ -81,6 +84,8 @@ public class Pelicula {
                 "\nFecha de registro: " + this.FechaRegistro;
         if (isAlquilada){
             respuesta += "\nFecha Alquiler: " + this.FechaAlquiler;
+        } else {
+            respuesta += "\n Sin alquilar.";
         }
         return respuesta;
     }
