@@ -53,13 +53,16 @@ public class VideoDaw {
         nClientes++;
     }
     public String bajaCliente(int nCliente){
+        String bajaCliente = "";
         if (nCliente>=nClientes){
-            return "No existe ese usuario";
+            bajaCliente += "No existe ese usuario";
+            return bajaCliente;
         }
         nClientes--;
         ClientesRegistrados[nCliente] = ClientesRegistrados[nClientes];
         ClientesRegistrados[nClientes] = null;
-        return "Baja realizada correctamente";
+        bajaCliente += "Baja realizada correctamente";
+        return bajaCliente;
     }
     public String bajaPelicula(int nPelicula){
         if (nPelicula>=nPeliculas){
@@ -68,28 +71,37 @@ public class VideoDaw {
         nPeliculas--;
         PeliculasRegistradas[nPelicula] = PeliculasRegistradas[nPeliculas];
         PeliculasRegistradas[nPeliculas] = null;
-        return "Baja realizada correctamente";
+        return  "Baja realizada correctamente";
     }
     public String alquilarPelicula(int nPelicula, int nCliente){
+        String alquilarPelicula = "";
         if (nPelicula>=nPeliculas){
-            return "No existe esa pelicula";
+            alquilarPelicula += "No existe esa pelicula";
+            return alquilarPelicula;
         } else {
-            if (!PeliculasRegistradas[nPelicula].isAlquilada()){
-                return "Pelicula no disponible";
+            if (PeliculasRegistradas[nPelicula].isAlquilada()){
+                alquilarPelicula += "Pelicula no disponible";
+                return alquilarPelicula;
+            } else {
+                PeliculasRegistradas[nPelicula].alquilarPelicula(true);
+                ClientesRegistrados[nCliente].alquilarPelicula(PeliculasRegistradas[nPelicula]);
+                alquilarPelicula += "Pelicula " + PeliculasRegistradas[nPelicula].getTitulo() + " alquilada correctamente";
+                return alquilarPelicula;
             }
-            ClientesRegistrados[nCliente].alquilarPelicula(PeliculasRegistradas[nPelicula]);
-            return "Pelicula " + PeliculasRegistradas[nPelicula].getTitulo() + " alquilada correctamente";
         }
+
+
     }
     public String devolverPelicula(int nPelicula, int nCliente){
         String devolverPelicula = "";
-        if (nPelicula>=nPeliculas){
+        if (nPelicula < 0 || nPelicula>=nPeliculas){
             devolverPelicula += "No existe ese pelicula";
         } else {
             ClientesRegistrados[nCliente].devolverPelicula(PeliculasRegistradas[nPelicula]);
             if (PeliculasRegistradas[nPelicula].getFechaAlquiler().isAfter(PeliculasRegistradas[nPelicula].getFechaAlquiler().plusHours(48))){
                 devolverPelicula += "Han pasado mas de 48h\n";
             }
+            PeliculasRegistradas[nPelicula].devolverPelicula(true);
             devolverPelicula += "Pelicula " + PeliculasRegistradas[nPelicula].getTitulo() + " devuelta correctamente";
         }
         return devolverPelicula;

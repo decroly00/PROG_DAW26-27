@@ -5,12 +5,11 @@ void main() {
     // revisar excepciones introducir letras en numeros, limites....
 
 
-    Scanner scan = new Scanner(System.in);
+    Scanner scan;
     VideoDaw videoclub = null;
     String st1;
     String st2;
     String st3;
-    String st4;
     int int1;
     int int2;
     Genero [] genero = Genero.values();
@@ -69,7 +68,7 @@ void main() {
                 int1 = MiUtils.leerIntPant("Introduce el ID de la pelicula.");
                 IO.println(videoclub.getClientesRegistrados());
                 int2 = MiUtils.leerIntPant("Introduce el ID del cliente.");
-                videoclub.alquilarPelicula(int1, int2);
+                IO.println(videoclub.alquilarPelicula(int1, int2));
             }
             case "5" -> { //devolver pelicula y revisar que no pasen 48h
                 if (videoclub == null) {
@@ -79,7 +78,7 @@ void main() {
                 int1 = MiUtils.leerIntPant("Introduce el ID de la pelicula.");
                 IO.println(videoclub.getPeliculasRegistradas());
                 int2 = MiUtils.leerIntPant("Introduce el ID del cliente.");
-                videoclub.devolverPelicula(int1, int2);
+                IO.println(videoclub.devolverPelicula(int1, int2));
 
             }
             case "6" -> { // baja cliente

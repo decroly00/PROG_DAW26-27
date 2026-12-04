@@ -50,22 +50,19 @@ public class Cliente {
     }
 
     public void alquilarPelicula(Pelicula p) {
-        p.setAlquilada(true);
         this.PeliculasAlquiladas[this.nPeliculas] = p;
         this.nPeliculas++;
 
     }
     public void devolverPelicula(Pelicula p) {
+        this.nPeliculas--;
         for (int i = 0; i < this.PeliculasAlquiladas.length; i++){
-            this.nPeliculas--;
             if (this.PeliculasAlquiladas[i].equals(p)){
                 if (this.PeliculasAlquiladas[this.nPeliculas] != null) {
                     this.PeliculasAlquiladas[this.nPeliculas] = this.PeliculasAlquiladas[i];
-                } else  {
-                    this.PeliculasAlquiladas[i] = null;
+                    break;
                 }
             }
-            p.setAlquilada(false);
         }
 
 
